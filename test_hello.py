@@ -1,4 +1,7 @@
-from hello import get_greeting
+from hello import app
 
-def test_greeting():
-    assert get_greeting() == "Hello, World!"
+def test_index_route():
+    client = app.test_client()
+    response = client.get("/")
+    assert response.status_code == 200
+    assert response.data == b"Hello, World!"
