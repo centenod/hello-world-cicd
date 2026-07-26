@@ -1,8 +1,8 @@
 # hello-world-cicd
 
-A minimal test project verifying a full local-to-CI/CD loop: Python script,
-pytest test, Docker build, and a GitHub Actions pipeline that runs the test
-suite before building the Docker image.
+A minimal test project verifying a full local-to-CI/CD loop: a Python/Flask
+webpage, pytest test, Docker build, and a GitHub Actions pipeline that runs
+the test suite before building the Docker image.
 
 ## Run locally
 
@@ -11,10 +11,14 @@ suite before building the Docker image.
     .venv/bin/pytest -v
     .venv/bin/python hello.py
 
+Then visit http://localhost:5050
+
 ## Run with Docker
 
     docker build -t hello-world-cicd .
-    docker run --rm hello-world-cicd
+    docker run --rm -p 5050:5050 hello-world-cicd
+
+Then visit http://localhost:5050
 
 ## CI
 
